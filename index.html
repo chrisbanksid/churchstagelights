@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Triones / HappyLighting Web Bluetooth</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 640px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    button {
+      margin: 0.3rem 0.2rem;
+      padding: 0.4rem 0.8rem;
+      cursor: pointer;
+    }
+    #status {
+      margin-top: 1rem;
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      font-size: 0.9rem;
+      min-height: 1.4rem;
+    }
+    .row {
+      margin-top: 1rem;
+    }
+    input[type="range"] {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <h1>BLE LED Controller</h1>
+
+  <div class="row">
+    <button id="connect">Connect</button>
+    <button id="disconnect" disabled>Disconnect</button>
+  </div>
+
+  <div class="row">
+    <button id="on" disabled>On</button>
+    <button id="off" disabled>Off</button>
+  </div>
+
+  <div class="row">
+    <label>
+      Color:
+      <input type="color" id="color" value="#ff0000" disabled>
+    </label>
+    <button id="setColor" disabled>Set Color</button>
+  </div>
+
+  <div class="row">
+    <label>
+      Brightness:
+      <input type="range" id="brightness" min="1" max="100" value="100" disabled>
+    </label>
+    <span id="brightnessValue">100%</span>
+  </div>
+
+  <div id="status">Not connected.</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
